@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { ClipboardCheck, Database, Download, WifiOff } from "@lucide/svelte";
+  import {
+    ClipboardCheck,
+    Database,
+    Download,
+    GitFork,
+    WifiOff,
+  } from "@lucide/svelte";
 
   export let online: boolean;
   export let canInstall: boolean;
@@ -32,6 +38,16 @@
     <a class="icon-command" href="#/data" title="本地数据管理">
       <Database size={19} />
       <span class="desktop-label">数据</span>
+    </a>
+    <a
+      class="icon-command"
+      href="https://github.com/w568w/mmpi-zh-cn"
+      target="_blank"
+      rel="noreferrer"
+      title="GitHub 仓库"
+    >
+      <GitFork size={19} />
+      <span class="desktop-label">GitHub</span>
     </a>
   </div>
 </header>
