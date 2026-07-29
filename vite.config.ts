@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: "明尼苏达多相个性测查",
         short_name: "MMPI 测查",
-        description: "离线可用的 MMPI 问卷与计分工具",
+        description: "MMPI 问卷",
         theme_color: "#087e9d",
         background_color: "#ffffff",
         display: "standalone",
