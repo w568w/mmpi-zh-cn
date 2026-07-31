@@ -794,6 +794,49 @@ tbody th {
   color: var(--accent-strong);
 }
 
+.scale-name-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: inherit;
+  cursor: help;
+}
+
+.scale-tooltip {
+  position: fixed;
+  z-index: 70;
+  top: var(--tooltip-top);
+  left: var(--tooltip-left);
+  display: grid;
+  width: var(--tooltip-width);
+  padding: 12px 14px;
+  gap: 5px;
+  transform: var(--tooltip-transform);
+  border: 1px solid #3f3f46;
+  border-radius: 3px;
+  color: #f4f4f5;
+  background: #27272a;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.scale-tooltip strong {
+  font-size: 13px;
+}
+
+.scale-tooltip span {
+  color: #d4d4d8;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
 .results-footer {
   gap: 20px;
   padding-top: 28px;
@@ -997,6 +1040,15 @@ tbody th {
   .app-header {
     min-height: 48px;
     padding: 7px 14px;
+  }
+
+  .scale-tooltip {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    width: auto;
+    transform: none;
   }
 
   .brand strong {

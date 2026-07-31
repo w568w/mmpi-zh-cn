@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { ArrowLeft, Database, RotateCcw } from "@lucide/svelte";
+  import { ArrowLeft, Database, Info, RotateCcw } from "@lucide/svelte";
 
+  import { getScaleExplanation } from "../scale-explanations";
   import type { ScaleCategory, ScaleScore, ScoreReport } from "../types";
   import ScoreChart from "./ScoreChart.svelte";
 
@@ -13,6 +14,27 @@
     { id: "clinical", title: "临床量表" },
     { id: "supplemental", title: "附加量表" },
   ];
+
+  let activeScale: string | null = null;
+  let tooltipStyle = "";
+
+  function showExplanation(event: MouseEvent | FocusEvent, label: string) {
+    const trigger = event.currentTarget as HTMLElement;
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.min(320, window.innerWidth - 24);
+    const left = Math.min(
+      Math.max(12, rect.left),
+      window.innerWidth - width - 12,
+    );
+    const above = rect.bottom + 150 > window.innerHeight && rect.top > 150;
+    tooltipStyle = [
+      `--tooltip-left: ${left}px`,
+      `--tooltip-top: ${above ? rect.top - 8 : rect.bottom + 8}px`,
+      `--tooltip-width: ${width}px`,
+      `--tooltip-transform: ${above ? "translateY(-100%)" : "none"}`,
+    ].join(";");
+    activeScale = label;
+  }
 
   function formatScore(value: number): string {
     return Number.isInteger(value) ? String(value) : value.toFixed(2);
@@ -64,8 +86,29 @@
             </thead>
             <tbody>
               {#each scores as score}
+                {@const explanation = getScaleExplanation(score.label)}
                 <tr>
-                  <th scope="row">{score.label}</th>
+                  <th scope="row">
+                    <button
+                      class="scale-name-button"
+                      type="button"
+                      aria-label={`${score.label}，${explanation.name}，查看量表说明`}
+                      aria-describedby={activeScale === score.label
+                        ? "scale-explanation"
+                        : undefined}
+                      onmouseenter={(event) =>
+                        showExplanation(event, score.label)}
+                      onmouseleave={() => (activeScale = null)}
+                      onfocus={(event) => showExplanation(event, score.label)}
+                      onblur={() => (activeScale = null)}
+                      onclick={(event) => showExplanation(event, score.label)}
+                      onkeydown={(event) => {
+                        if (event.key === "Escape") activeScale = null;
+                      }}
+                    >
+                      {score.label}<Info size={14} aria-hidden="true" />
+                    </button>
+                  </th>
                   <td>{formatScore(score.rawScore)}</td>
                   <td>{adjustmentText(score)}</td>
                   <td>{formatScore(score.adjustedRawScore)}</td>
@@ -93,4 +136,17 @@
       </button>
     </div>
   </footer>
+
+  {#if activeScale}
+    {@const explanation = getScaleExplanation(activeScale)}
+    <div
+      id="scale-explanation"
+      class="scale-tooltip"
+      role="tooltip"
+      style={tooltipStyle}
+    >
+      <strong>{activeScale} · {explanation.name}</strong>
+      <span>{explanation.description}</span>
+    </div>
+  {/if}
 </main>
